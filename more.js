@@ -171,7 +171,7 @@ for (const k in FRIENDS) { const i = img('f_' + k); i.dataset.k = k; foundEl.app
 function hideAll() {
   resting = false; const order = Object.keys(FRIENDS), spots = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - .5);
   D.forEach(o => { o.who = null; o.out = false; o.d.classList.remove('up', 'peek', 'party'); o.f.style.visibility = 'hidden'; });
-  order.forEach((k, n) => { const o = D[spots[n]]; o.who = k; o.f.src = `a/f_${k}.webp`; later('hide', 450, () => { o.f.style.visibility = ''; }); });
+  order.forEach((k, n) => { const o = D[spots[n]]; o.who = k; o.f.src = `f_${k}.webp`; later('hide', 450, () => { o.f.style.visibility = ''; }); });
   [...foundEl.children].forEach(i => i.classList.remove('got'));
   later('hide', 500, () => Sound.say('Where is everyone hiding?')); planPeek(1500);
 }
@@ -205,7 +205,7 @@ buildSnowman(); buildGlobes(); drawWardrobe();
 for (const n of ['contextmenu', 'dragstart', 'selectstart', 'gesturestart']) document.addEventListener(n, e => e.preventDefault());
 document.addEventListener('visibilitychange', () => Sound.pause(document.hidden));
 const list = [...FILES], bar = $('#bar i'), kept = []; let done = 0;
-Promise.all(list.map(u => new Promise(r => { const i = new Image(); kept.push(i); i.onload = i.onerror = () => { bar.style.width = 4 + 96 * ++done / list.length + '%'; r(); }; i.src = 'a/' + u; }))).then(() => {
+Promise.all(list.map(u => new Promise(r => { const i = new Image(); kept.push(i); i.onload = i.onerror = () => { bar.style.width = 4 + 96 * ++done / list.length + '%'; r(); }; i.src = '' + u; }))).then(() => {
   // decode the queen's layers so outfits change without a flicker
   $('#start').classList.add('ready');
 });

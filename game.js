@@ -34,7 +34,7 @@ function box(el) { // element's box in stage coordinates
 }
 
 // ------------------------------------------------------------------- pictures
-const img = n => { const i = new Image(); i.src = `a/${n}.webp`; i.alt = ''; i.draggable = false; return i; };
+const img = n => { const i = new Image(); i.src = `${n}.webp`; i.alt = ''; i.draggable = false; return i; };
 const HOME = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50L46 14Q50 10 54 14L92 50Q96 56 88 57H82V84Q82 90 76 90H62V68Q62 58 50 58Q38 58 38 68V90H24Q18 90 18 84V57H12Q4 56 8 50Z" fill="#4a68d8"/></svg>';
 const NOTE = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M36 74V24L82 14V64" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><ellipse cx="25" cy="76" rx="15" ry="12" fill="#fff"/><ellipse cx="71" cy="66" rx="15" ry="12" fill="#fff"/></svg>';
 const RAINBOW = '<svg viewBox="0 0 100 100" aria-hidden="true">' + ['#ff4f7b', '#ff9f3f', '#ffd23f', '#4fcf7f', '#4fa8ff', '#a070ff'].map((c, i) => `<path d="M${8 + i * 6} 72a${42 - i * 6} ${42 - i * 6} 0 0 1 ${84 - i * 12} 0" fill="none" stroke="${c}" stroke-width="6.6"/>`).join('') + '</svg>';
@@ -49,12 +49,12 @@ class Queen {
   constructor(el) {
     this.el = el; this.i = {};
     for (const k of ['cape', 'skin', 'dress', 'trim', 'hair', 'crown']) { const i = document.createElement('img'); i.alt = ''; i.draggable = false; el.append(i); this.i[k] = i; }
-    this.i.trim.src = 'a/q_trim.webp';
+    this.i.trim.src = 'q_trim.webp';
     el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Snow queen');
     queens.push(this); this.draw(); this.blinkLater();
   }
   draw(blink) {
-    const l = state.look, set = (k, n) => { const u = n ? `a/${n}.webp` : ''; if (this.i[k].dataset.u !== u) { this.i[k].dataset.u = u; if (u) this.i[k].src = u; this.i[k].style.display = u ? '' : 'none'; } };
+    const l = state.look, set = (k, n) => { const u = n ? `${n}.webp` : ''; if (this.i[k].dataset.u !== u) { this.i[k].dataset.u = u; if (u) this.i[k].src = u; this.i[k].style.display = u ? '' : 'none'; } };
     set('skin', `q_skin_${blink ? 'blink' : 'open'}${l.hair.startsWith('buns') ? 'b' : ''}`);
     set('dress', 'q_dress_' + l.dress); set('hair', 'q_hair_' + l.hair);
     set('crown', l.crown && 'q_crown_' + l.crown); set('cape', l.cape && 'q_cape_' + l.cape);
