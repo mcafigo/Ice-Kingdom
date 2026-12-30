@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ice kingdom</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1546">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="stage">
+  <section id="home" class="scene">
+    <img class="bg" src="a/bg_home.jpg" alt="">
+    <canvas class="snow"></canvas>
+    <button class="globe" data-go="magic" aria-label="Ice magic"></button>
+    <button class="globe" data-go="snowman" aria-label="Build a snowman"></button>
+    <button class="globe" data-go="dress" aria-label="Dress the snow queen"></button>
+    <button class="globe" data-go="castle" aria-label="Build an ice castle"></button>
+    <button class="globe" data-go="feed" aria-label="Feed the reindeer"></button>
+    <button class="globe" data-go="hide" aria-label="Snowy hide and seek"></button>
+    <button id="mute" class="round small" aria-label="Sound on or off"></button>
+  </section>
+
+  <section id="magic" class="scene">
+    <img class="bg" src="a/bg_magic.jpg" alt="">
+    <div class="queen" id="queenMagic"></div>
+    <canvas id="ice"></canvas>
+    <div class="picker" id="brushes"></div>
+    <button class="round home" aria-label="Home"></button>
+  </section>
+
+  <section id="snowman" class="scene">
+    <img class="bg" src="a/bg_day.jpg" alt="">
+    <div id="shadow"></div>
+    <div id="sm" role="button" aria-label="Snowman"></div>
+    <div class="tray" id="tray"></div>
+    <button class="round home" aria-label="Home"></button>
+    <button class="round pink" id="dance" aria-label="Dance"></button>
+  </section>
+
+  <section id="dress" class="scene">
+    <img class="bg" src="a/bg_room.jpg" alt="">
+    <div class="queen" id="queenDress"></div>
+    <div id="tabs"></div>
+    <div id="options"></div>
+    <button class="round home" aria-label="Home"></button>
+  </section>
+
+  <section id="castle" class="scene">
+    <img class="bg" src="a/bg_valley.jpg" alt="">
+    <div id="bow"></div>
+    <div id="fort"></div>
+    <div class="tray" id="bricks"></div>
+    <button class="round home" aria-label="Home"></button>
+    <button class="round small again" id="again" aria-label="Start a new castle"></button>
+    <button class="round pink" id="lights" aria-label="Light up the sky"></button>
+  </section>
+
+  <section id="feed" class="scene">
+    <img class="bg" src="a/bg_dawn.jpg" alt="">
+    <div id="deer" role="button" aria-label="Baby reindeer"></div>
+    <div id="bubble" role="img"><b></b><div></div></div>
+    <div id="patch"></div>
+    <button class="round home" aria-label="Home"></button>
+  </section>
+
+  <section id="hide" class="scene">
+    <img class="bg" src="a/bg_woods.jpg" alt="">
+    <div id="drifts"></div>
+    <div id="found"></div>
+    <button class="round home" aria-label="Home"></button>
+  </section>
+
+  <canvas id="fx"></canvas>
+  <div id="wipe"></div>
+  <div id="start">
+    <img class="bg" src="a/bg_home.jpg" alt="">
+    <button id="play" aria-label="Play"><img src="a/flake.webp" alt=""><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M34 22Q34 14 42 18L82 44Q90 50 82 56L42 82Q34 86 34 78Z" fill="#fff"/></svg></button>
+    <div id="bar"><i></i></div>
+  </div>
+</div>
+<script src="sprites.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+<script src="more.js"></script>
+<script>navigator.serviceWorker&&navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
